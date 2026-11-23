@@ -83,7 +83,7 @@ details ul { font-size: .85rem; color: var(--muted); line-height: 1.8; padding-l
 
 <header>
   <h1>高教深耕計畫 115H111-02 經費執行率摘要</h1>
-  <p class="sub">教學精進與創新、專業課程精進化｜執行單位：教務處｜資料截至 <span id="asof"></span></p>
+  <p class="sub">教學精進與創新、專業課程精進化｜執行單位：教務處｜資料更新至 <span id="asof"></span></p>
   <p class="take" id="take"></p>
 </header>
 
@@ -160,7 +160,7 @@ const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); f
 const asof = new Date(AS_OF + 'T00:00:00Z');
 const y = asof.getUTCFullYear();
 const timePct = ((asof - Date.UTC(y, 0, 1)) / 864e5 + 1) / ((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / 864e5) * 100;
-document.getElementById('asof').textContent = `${y - 1911} 年 ${asof.getUTCMonth() + 1} 月 ${asof.getUTCDate()} 日`;
+document.getElementById('asof').textContent = `${asof.getUTCMonth() + 1}/${asof.getUTCDate()}`;
 document.getElementById('srcnote').textContent = SOURCE_NOTE;
 
 function agg(rows) {
