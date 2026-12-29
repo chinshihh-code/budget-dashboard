@@ -33,6 +33,7 @@ h1 { font-family: "Noto Serif TC", "PMingLiU", serif; font-weight: 400; font-siz
 .meter b { position: absolute; top: -4px; width: 2px; height: 14px; background: var(--ref); }
 .row { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); }
 .row span:last-child { color: var(--fg); font-variant-numeric: tabular-nums; }
+.row span.red:last-child { color: var(--red); }
 h2 { font-size: 1.2rem; font-weight: 500; margin: 0 0 6px; }
 .note { color: var(--muted); font-size: .85rem; margin: 0 0 12px; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
@@ -196,7 +197,7 @@ document.querySelectorAll('.card').forEach((card) => {
     const row = el('div', { class: 'row' }); row.append(el('span', {}, label), el('span', {}, v)); card.append(row);
   }
   if (card.dataset.cat === '業務費' && t.線上執行率 !== null) {
-    const row = el('div', { class: 'row' }); row.append(el('span', {}, '線上登帳執行率'), el('span', {}, pct(t.線上執行率))); card.append(row);
+    const row = el('div', { class: 'row' }); row.append(el('span', { class: 'red' }, '線上登帳執行率'), el('span', { class: 'red' }, pct(t.線上執行率))); card.append(row);
   }
 });
 
