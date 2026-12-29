@@ -195,6 +195,9 @@ document.querySelectorAll('.card').forEach((card) => {
   for (const [label, v] of [['核定金額', fmt(t.核定)], ['主計已執行', fmt(t.主計)], ['主計執行率', pct(t.執行率)]]) {
     const row = el('div', { class: 'row' }); row.append(el('span', {}, label), el('span', {}, v)); card.append(row);
   }
+  if (card.dataset.cat === '業務費' && t.線上執行率 !== null) {
+    const row = el('div', { class: 'row' }); row.append(el('span', {}, '線上登帳執行率'), el('span', {}, pct(t.線上執行率))); card.append(row);
+  }
 });
 
 // units
